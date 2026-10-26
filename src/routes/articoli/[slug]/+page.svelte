@@ -3,6 +3,7 @@
   import PageHeader from '$lib/components/elements/PageHeader.svelte';
   import { richTextResolver } from '@storyblok/richtext';
   import Gallery from '$lib/components/Gallery.svelte';
+  import VideoModal from '$lib/components/VideoModal.svelte';
   import { sbImg } from '$lib/storyblok';
   import ContactCTA from '$lib/components/elements/ContactCTA.svelte';
 
@@ -100,6 +101,12 @@
         </div>
       {/if}
 
+      {#if data.articolo.content.video?.filename}
+        <div class="mb-8">
+          <VideoModal url={data.articolo.content.video.filename} />
+        </div>
+      {/if}
+
       {#if data.articolo.content.galleria && data.articolo.content.galleria.length > 0}
         <div class="mb-8">
           <Gallery
@@ -131,31 +138,31 @@
           </div>
           <div class="divide-y divide-gray-100 p-4">
             {#each altriArticoli as story}
-            <a href="/articoli/{story.slug}" class="group flex gap-3 py-3">
-              {#if story.content.immagine?.filename}
-                <img
-                  src={sbImg(story.content.immagine.filename, 120, 80)}
-                  alt={story.content.immagine.alt || story.content.titolo}
-                  class="h-16 w-20 shrink-0 rounded object-cover"
-                />
-              {/if}
-              <div>
-                <p
-                  class="group-hover:text-secondary line-clamp-2 text-sm font-semibold text-gray-800 transition-colors"
-                >
-                  {story.content.titolo}
-                </p>
-                {#if story.published_at}
-                  <span class="mt-1 inline-block text-xs text-gray-400">
-                    {new Date(story.published_at).toLocaleDateString('it-IT', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
+              <a href="/articoli/{story.slug}" class="group flex gap-3 py-3">
+                {#if story.content.immagine?.filename}
+                  <img
+                    src={sbImg(story.content.immagine.filename, 120, 80)}
+                    alt={story.content.immagine.alt || story.content.titolo}
+                    class="h-16 w-20 shrink-0 rounded object-cover"
+                  />
                 {/if}
-              </div>
-            </a>
+                <div>
+                  <p
+                    class="group-hover:text-secondary line-clamp-2 text-sm font-semibold text-gray-800 transition-colors"
+                  >
+                    {story.content.titolo}
+                  </p>
+                  {#if story.published_at}
+                    <span class="mt-1 inline-block text-xs text-gray-400">
+                      {new Date(story.published_at).toLocaleDateString('it-IT', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  {/if}
+                </div>
+              </a>
             {/each}
           </div>
         </div>

@@ -9,6 +9,7 @@ export interface ArticoloContent {
   immagine: Immagine;
   component: string;
   descrizione: any;
+  video?: Immagine | null; // campo asset Storyblok: l'URL è in `filename`
   _editable?: string;
 }
 
