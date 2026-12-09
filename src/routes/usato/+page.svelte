@@ -2,22 +2,61 @@
   import type { PageData } from './$types';
   import PageHeader from '$lib/components/elements/PageHeader.svelte';
   import UsatoCard from '$lib/components/elements/UsatoCard.svelte';
+  import { sbImg } from '$lib/storyblok';
+  import { SITE_NAME, absoluteUrl, breadcrumbJsonLd, jsonLd } from '$lib/seo';
 
   export let data: PageData;
+
+  const title = `Roulotte e caravan usati in vendita in Valsugana | ${SITE_NAME}`;
+  const description =
+    'Roulotte, caravan e mezzi usati in vendita, selezionati dalle Officine Meccaniche Giacomella in Valsugana (Trentino): foto, caratteristiche e prezzi.';
+  const canonical = absoluteUrl('/usato');
+
+  $: ogImage = data.stories.find((s) => s.content.immagine?.filename)?.content.immagine.filename;
+
+  $: structuredData = [
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Usato', path: '/usato' },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Mezzi usati in vendita',
+      itemListElement: data.stories.map((story, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(`/usato/${story.slug}`),
+        name: story.content.titolo,
+      })),
+    },
+  ];
 </script>
 
 <svelte:head>
-  <title>Usato - Officine Meccaniche Giacomella</title>
-  <meta
-    name="description"
-    content="Caravan, camper e mezzi usati disponibili presso le Officine Meccaniche Giacomella in Valsugana."
-  />
-  <meta name="keywords" content="usato, caravan usate, camper usati, occasioni, giacomella, OMG" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {#if ogImage}
+    <meta property="og:image" content={sbImg(ogImage, 1200, 630, 'jpeg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  {/if}
+  <meta name="twitter:card" content="summary_large_image" />
+
+  {@html jsonLd(structuredData)}
 </svelte:head>
 
 <PageHeader
   title="Usato"
-  subtitle="Caravan, camper e mezzi usati disponibili"
+  subtitle="Roulotte, caravan e mezzi usati disponibili in Valsugana"
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Usato' }]}
 />
 
@@ -25,8 +64,8 @@
   <section class="pb-10">
     <!-- Grid degli annunci attivi -->
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {#each data.stories as story}
-        <UsatoCard {story} />
+      {#each data.stories as story, i}
+        <UsatoCard {story} eager={i < 3} />
       {/each}
     </div>
 

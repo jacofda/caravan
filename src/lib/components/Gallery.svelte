@@ -35,7 +35,15 @@
           on:click={() => openLightbox(idx)}
           aria-label="Apri immagine in lightbox"
         >
-          <img src={sbImg(img.filename, 600, 400)} alt={img.alt} class="h-64 w-full object-cover" />
+          <img
+            src={sbImg(img.filename, 600, 400)}
+            width="600"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            alt={img.alt}
+            class="h-64 w-full object-cover"
+          />
         </button>
       {/each}
     </div>

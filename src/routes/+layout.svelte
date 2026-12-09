@@ -31,15 +31,9 @@
     page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 </script>
 
+<!-- Title e description sono definiti da ogni pagina: qui duplicherebbero quelli della pagina. -->
 <svelte:head>
   <link rel="icon" href={favicon} />
-  <title>Caravan su misura in Valsugana | Caravan OMG</title>
-  <meta
-    name="description"
-    content="Benvenuto su Caravan, il sito dedicato ai caravan, articoli e informazioni utili."
-  />
-  <meta name="keywords" content="caravan, articoli, chi siamo, contatti, trasporti" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
 </svelte:head>
 
 <!-- Sticky Navbar with gradient -->
@@ -142,4 +136,3 @@
 {@render children()}
 
 <Footer />
-

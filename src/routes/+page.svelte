@@ -6,6 +6,16 @@
   export let data;
 </script>
 
+<svelte:head>
+  <title>Caravan su misura in Valsugana | Caravan OMG</title>
+  <meta
+    name="description"
+    content="Benvenuto su Caravan, il sito dedicato ai caravan, articoli e informazioni utili."
+  />
+  <meta name="keywords" content="caravan, articoli, chi siamo, contatti, trasporti" />
+  <link rel="canonical" href="https://vsomg.it/" />
+</svelte:head>
+
 <!-- Hero Section -->
 <div
   class="from-secondary/1 via-secondary/5 to-secondary/1 relative isolate overflow-hidden bg-linear-to-b"

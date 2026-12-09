@@ -1,3 +1,5 @@
-# disallow crawling everything by default
+# allow crawling everything
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://vsomg.it/sitemap.xml

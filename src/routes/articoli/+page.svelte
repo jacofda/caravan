@@ -18,6 +18,15 @@
   $: filteredStories = data.stories;
 </script>
 
+<svelte:head>
+  <title>Articoli e progetti speciali | Caravan OMG</title>
+  <meta
+    name="description"
+    content="Articoli, novità e progetti speciali delle Officine Meccaniche Giacomella: caravan su misura e mezzi speciali costruiti in Valsugana."
+  />
+  <link rel="canonical" href="https://vsomg.it/articoli" />
+</svelte:head>
+
 <PageHeader
   title="Articoli"
   subtitle="Scopri i nostri articoli e progetti speciali"

@@ -6,6 +6,7 @@ export interface UsatoContent {
   sottotitolo: string;
   marca: string;
   anno: string | number;
+  prezzo?: string | number; // campo "number" di Storyblok: arriva come stringa
   galleria: Immagine[];
   immagine: Immagine;
   component: string;
@@ -40,6 +41,8 @@ export const load: PageLoad = async ({ parent }) => {
 
   const response = await storyblokAPI.get('cdn/stories', {
     version: 'draft',
+    starts_with: 'usato/',
+    sort_by: 'published_at:desc',
     per_page: 100,
     filter_query: {
       component: {

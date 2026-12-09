@@ -66,6 +66,7 @@
 
       <!-- Right: Breadcrumb navigation -->
       <nav
+        aria-label="Breadcrumb"
         class="flex items-center space-x-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-gray-900/5"
       >
         {#each breadcrumbs as crumb, i}

@@ -1,7 +1,12 @@
 <script lang="ts">
   import { sbImg } from '$lib/storyblok';
+  import { formatEuro, parsePrezzo } from '$lib/seo';
 
   export let story: any;
+  /** Le prime card sono above the fold: niente lazy loading. */
+  export let eager = false;
+
+  $: prezzo = parsePrezzo(story.content.prezzo);
 </script>
 
 <a
@@ -13,6 +18,16 @@
     {#if story.content.immagine?.filename}
       <img
         src={sbImg(story.content.immagine.filename, 600, 300)}
+        srcset="{sbImg(story.content.immagine.filename, 600, 300)} 600w, {sbImg(
+          story.content.immagine.filename,
+          900,
+          450
+        )} 900w"
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        width="600"
+        height="300"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         alt={story.content.immagine.alt || story.content.titolo}
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
       />
@@ -33,13 +48,16 @@
         {story.content.marca}
       </p>
     {/if}
-    <h3 class="group-hover:text-secondary mb-2 text-xl font-bold text-gray-900 transition-colors">
+    <h2 class="group-hover:text-secondary mb-2 text-xl font-bold text-gray-900 transition-colors">
       {story.content.titolo}
-    </h3>
+    </h2>
     {#if story.content.sottotitolo}
       <p class="line-clamp-1 text-gray-600">
         {story.content.sottotitolo}
       </p>
+    {/if}
+    {#if prezzo}
+      <p class="mt-3 text-lg font-bold text-gray-900">{formatEuro(prezzo)}</p>
     {/if}
     {#if story.published_at}
       <p class="mt-3 text-xs text-gray-400">
